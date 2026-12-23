@@ -1,0 +1,35 @@
+/* =====================================================================
+   animations.css — حالات الحركة الأساسية.
+   حركة المشهد كلها تُحسب في JS كدالة في الزمن (لتتجمّد تماماً عند Pause)،
+   لذلك هنا فقط: الحالة الابتدائية للكلمات، دخول التطبيق، وتفاعل الأزرار.
+   ===================================================================== */
+
+/* الكلمة: تبدأ مخفية، ويتولى الخط الزمني opacity / transform / blur */
+.w {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  unicode-bidi: isolate;
+}
+
+/* دخول التطبيق بنعومة بعد جاهزية الخطوط */
+.app { opacity: 0; transition: opacity 1.4s cubic-bezier(.22, .61, .36, 1); }
+.app.is-ready { opacity: 1; }
+
+/* تفاعل الأزرار */
+.btn { transition: background-color .3s ease, transform .2s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .btn:hover { background: var(--glass-strong); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(110, 85, 150, .12); }
+}
+.btn:active { transform: scale(.97); }
+
+/* عند الإيقاف: أي حركة CSS (إن وُجدت) تتجمد أيضاً */
+body.is-paused *, body.is-paused *::before, body.is-paused *::after { animation-play-state: paused !important; }
+
+/* تقليل الحركة: نُبقي القصة لكن نُخفف الزينة */
+@media (prefers-reduced-motion: reduce) {
+  .motes, .petals, .wind { display: none; }
+  .app { transition-duration: .2s; }
+}

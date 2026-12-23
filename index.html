@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6e3f1">
+  <title>هيدرانجيا ♡ رحلة الثبات</title>
+
+  <!-- الخطوط (تحتاج اتصالاً عند أول تشغيل؛ يوجد بديل محلي تلقائي إن لم يتوفر) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ====== الخلفيات والأجواء (طبقات خلف المحتوى) ====== -->
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="layer layer-base"></div>
+    <div class="layer layer-warm"></div>
+    <div class="sun"></div>
+    <svg class="wind" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div class="motes"></div>
+    <div class="petals"></div>
+    <div class="layer vignette"></div>
+  </div>
+
+  <main class="app" id="app">
+
+    <header class="topbar">
+      <h1 class="title" id="title">هيدرانجيا ♡ رحلة الثبات</h1>
+      <span class="counter" id="counter" dir="ltr">01 / 06</span>
+    </header>
+
+    <!-- الزهرة: svg واحد يُبنى مرة واحدة عبر flower.js -->
+    <section class="flower-cell" aria-hidden="true">
+      <div class="halo" id="halo"></div>
+      <svg id="flower" xmlns="http://www.w3.org/2000/svg"></svg>
+    </section>
+
+    <!-- النص: العنصر البصري الرئيسي -->
+    <section class="text-zone" aria-live="off">
+      <div class="stage-labels" id="stageLabels"></div>
+      <div class="phrases" id="phrases"></div>
+      <div class="divider" id="divider"></div>
+    </section>
+
+    <footer class="controls">
+      <div class="progress" id="progress" role="slider" tabindex="0"
+           aria-label="تقدّم القصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track"></div>
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-ticks" id="progressTicks"></div>
+        <div class="progress-knob" id="progressKnob"></div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn" id="btnPrev" aria-label="العبارة السابقة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>السابق</span>
+        </button>
+
+        <button type="button" class="btn btn-main" id="btnPlay" aria-label="تشغيل">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+          <span id="playLabel">تشغيل</span>
+        </button>
+
+        <button type="button" class="btn" id="btnNext" aria-label="العبارة التالية">
+          <span>التالي</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btnRestart" aria-label="إعادة العرض" title="إعادة العرض">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- سكربتات عادية (غير ES modules) ليعمل المشروع بالنقر المزدوج على index.html -->
+  <script src="js/content.js"></script>
+  <script src="js/flower.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

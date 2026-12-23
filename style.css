@@ -1,0 +1,250 @@
+/* =====================================================================
+   style.css — الهوية البصرية والتخطيط الأساسي (للهاتف أولاً)
+   ===================================================================== */
+:root {
+  --ink: #3b3450;
+  --ink-soft: #7a7190;
+  --accent: #9d6a9f;
+  --sage: #5f9170;
+  --gold: #b0793a;
+  --rose: #bf5b8b;
+  --lav: #cfc8e6;
+  --cream: #fff6ea;
+
+  --glass: rgba(255, 255, 255, .55);
+  --glass-strong: rgba(255, 255, 255, .82);
+  --line: rgba(122, 100, 150, .22);
+
+  --font-text: 'Amiri', 'AmiriLocal', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  --font-ui: 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-size: clamp(1.7rem, 7.5vw, 2.4rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; width: 100%; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: #e6e3f1;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------------------------------------------ */
+/*  المشهد الخلفي                                                      */
+/* ------------------------------------------------------------------ */
+.scene {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  --light: 0;
+  contain: strict;
+}
+.layer { position: absolute; inset: 0; }
+
+/* بارد هادئ (بداية القصة) */
+.layer-base {
+  background:
+    radial-gradient(120% 70% at 50% 8%, #f3f1fa 0%, rgba(243, 241, 250, 0) 62%),
+    linear-gradient(180deg, #efecf7 0%, #e5e3f1 48%, #d6d6ea 100%);
+}
+
+/* دافئ (يظهر تدريجياً مع العوض) */
+.layer-warm {
+  opacity: 0;
+  background:
+    radial-gradient(90% 60% at 50% 62%, rgba(255, 226, 196, .55) 0%, rgba(255, 226, 196, 0) 70%),
+    linear-gradient(180deg, #fff3e4 0%, #fde6dc 42%, #f5d8e2 74%, #ead6ea 100%);
+  will-change: opacity;
+}
+
+.sun {
+  position: absolute; top: -18%; right: -14%;
+  width: 90vmax; height: 90vmax; max-width: 1100px; max-height: 1100px;
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 220, 160, .72) 0%, rgba(255, 224, 178, .34) 26%,
+    rgba(255, 228, 190, .12) 46%, rgba(255, 228, 190, 0) 66%);
+  will-change: transform, opacity;
+}
+
+.vignette {
+  background: radial-gradient(130% 100% at 50% 40%, rgba(255, 255, 255, 0) 55%, rgba(110, 90, 150, .10) 100%);
+  pointer-events: none;
+}
+
+.wind { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.wind-line {
+  fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1.2; stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.motes, .petals { position: absolute; inset: 0; pointer-events: none; }
+.mote {
+  position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0;
+  background: color-mix(in srgb, #ffdf9e calc(var(--light) * 100%), #ffffff);
+  will-change: transform, opacity;
+}
+.petal-fly {
+  position: absolute; left: 0; top: 0; opacity: 0;
+  border-radius: 60% 40% 60% 40% / 70% 60% 40% 30%;
+  will-change: transform, opacity;
+}
+.p-rose  { background: linear-gradient(135deg, #f6cde0, #e6a2c3); }
+.p-lilac { background: linear-gradient(135deg, #e1d5f6, #b7a3e8); }
+
+/* ------------------------------------------------------------------ */
+/*  التخطيط (هاتف عمودي)                                               */
+/* ------------------------------------------------------------------ */
+.app {
+  position: relative; z-index: 1;
+  height: 100vh; height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "head" "flower" "text" "controls";
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  overflow-x: clip;
+}
+
+.topbar {
+  grid-area: head;
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 16px clamp(18px, 5vw, 36px) 0;
+  color: var(--ink-soft);
+}
+.title { font-family: var(--font-text); font-weight: 400; font-size: clamp(1.1rem, 4.6vw, 1.45rem); letter-spacing: 0; color: #86789c; }
+.counter { font-size: .85rem; letter-spacing: .12em; color: #9a90ae; font-variant-numeric: tabular-nums; }
+
+/* الزهرة */
+.flower-cell { grid-area: flower; position: relative; min-height: 0; }
+.flower-cell svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; display: block;
+}
+.halo {
+  position: absolute; left: 50%; top: 40%;
+  width: min(120%, 640px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 224, 178, .62) 0%, rgba(255, 224, 178, .22) 38%, rgba(255, 224, 178, 0) 68%);
+}
+
+/* النص */
+.text-zone {
+  grid-area: text;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 clamp(20px, 6vw, 44px) 10px;
+  text-align: center;
+}
+.stage-labels {
+  position: relative; width: 100%; height: 1.9rem; margin-bottom: .35rem;
+}
+.stage-label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-ui); font-weight: 500;
+  font-size: .95rem; letter-spacing: .02em; color: #9a8db2;
+  opacity: 0; will-change: transform, opacity;
+}
+
+/* كل العبارات في خلية واحدة: ارتفاع المنطقة = أطول عبارة، فلا قفزات في التخطيط */
+.phrases {
+  width: 100%; max-width: 980px;
+  display: grid; align-items: center; justify-items: center;
+}
+.phrase {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: var(--text-size);
+  line-height: 1.95;                 /* مساحة كافية للتشكيل (الفتحة والكسرة) */
+  color: var(--ink);
+  text-wrap: balance;
+  word-spacing: .06em;
+  /* لا letter-spacing إطلاقاً: يكسر اتصال الحروف العربية */
+}
+.divider {
+  width: min(34%, 220px); height: 1px; margin-top: .9rem;
+  background: linear-gradient(90deg, rgba(157, 106, 159, 0), rgba(157, 106, 159, .65), rgba(157, 106, 159, 0));
+  transform: scaleX(0); opacity: 0; will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
+/*  أزرار التحكم وشريط التقدم                                           */
+/* ------------------------------------------------------------------ */
+.controls {
+  grid-area: controls;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 6px clamp(16px, 5vw, 40px) 16px;
+  max-width: 760px; width: 100%; margin: 0 auto;
+}
+
+.progress {
+  position: relative; height: 22px; cursor: pointer; touch-action: none;
+  outline: none;
+}
+.progress-track, .progress-fill {
+  position: absolute; inset: 8px 0; border-radius: 999px;
+}
+.progress-track {
+  background: linear-gradient(90deg, #d8d0ea, #b9d0c0 55%, #e6bfd1);
+  opacity: .55;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #b9a4dc, #8fbb9d 55%, #d98fb2);
+  transform-origin: 100% 50%;           /* RTL: يمتلئ من اليمين */
+  transform: scaleX(0);
+  will-change: transform;
+}
+.progress-ticks { position: absolute; inset: 0; pointer-events: none; }
+.tick {
+  position: absolute; top: 5px; width: 2px; height: 12px; margin-right: -1px;
+  background: rgba(255, 255, 255, .85); border-radius: 2px;
+}
+.progress-knob {
+  position: absolute; top: 3px; right: 0; width: 16px; height: 16px; margin-right: -8px;
+  border-radius: 50%; background: #fff; border: 2px solid #a98cc9;
+  box-shadow: 0 2px 8px rgba(100, 70, 140, .25);
+  will-change: transform;
+  transition: box-shadow .2s;
+}
+.progress:focus-visible .progress-knob,
+.progress.is-dragging .progress-knob { box-shadow: 0 0 0 5px rgba(169, 140, 201, .28), 0 2px 8px rgba(100, 70, 140, .25); }
+
+.buttons { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 20px; min-width: 46px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--glass); color: var(--ink);
+  font-family: var(--font-ui); font-size: .98rem; font-weight: 500;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(110, 85, 150, .07);
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-main { padding: 0 26px; background: var(--glass-strong); }
+.btn-icon { padding: 0; width: 46px; }
+.btn:focus-visible { outline: 2px solid #a98cc9; outline-offset: 2px; }
+
+/* تبديل أيقونة التشغيل/الإيقاف */
+.ic-pause { display: none; }
+body.is-playing .ic-play { display: none; }
+body.is-playing .ic-pause { display: block; }
+
+/* ------------------------------------------------------------------ */
+/*  إبراز الكلمات                                                      */
+/* ------------------------------------------------------------------ */
+.hl-accent { --hl: var(--accent); }
+.hl-sage   { --hl: var(--sage); }
+.hl-gold   { --hl: var(--gold); }
+.hl-rose   { --hl: var(--rose); }
+.hl { color: var(--hl); }
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  /* يتدرّج لون الكلمة من لون النص إلى لون الإبراز أثناء ظهورها */
+  .hl { color: color-mix(in srgb, var(--hl) calc(var(--k, 0) * 100%), var(--ink)); }
+}

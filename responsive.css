@@ -1,0 +1,61 @@
+/* =====================================================================
+   responsive.css — هاتف صغير، لوح، حاسوب، وضع أفقي
+   ===================================================================== */
+
+/* هواتف صغيرة جداً */
+@media (max-width: 360px) {
+  :root { --text-size: 1.5rem; }
+  .btn { padding: 0 14px; font-size: .9rem; }
+  .btn-main { padding: 0 18px; }
+}
+
+/* لوحي / شاشات متوسطة */
+@media (min-width: 640px) {
+  :root { --text-size: clamp(2rem, 4.4vw, 2.7rem); }
+  .stage-label { font-size: 1.05rem; }
+}
+
+/* حاسوب: تخطيط أفقي — النص على اليمين (اتجاه القراءة)، الزهرة على اليسار */
+@media (min-width: 900px) and (orientation: landscape) {
+  :root { --text-size: clamp(2.2rem, 3.5vw, 3.3rem); }
+
+  .app {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head head"
+      "text flower"
+      "controls controls";
+    column-gap: clamp(8px, 2vw, 40px);
+  }
+  .topbar { padding-top: 22px; padding-inline: clamp(28px, 4vw, 64px); }
+  .text-zone {
+    justify-content: center;
+    padding: 0 clamp(24px, 4vw, 72px);
+  }
+  .flower-cell { padding: 0 0 4px; }
+  .halo { top: 36%; }
+  .controls { padding-bottom: 22px; max-width: 820px; }
+}
+
+/* هاتف في الوضع الأفقي (ارتفاع قصير): نضغط الأحجام */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --text-size: clamp(1.25rem, 5.2vh, 2rem); }
+  .topbar { padding-top: 8px; }
+  .stage-labels { height: 1.4rem; margin-bottom: 0; }
+  .stage-label { font-size: .8rem; }
+  .phrase { line-height: 1.75; }
+  .divider { margin-top: .4rem; }
+  .controls { flex-direction: row; align-items: center; gap: 14px; padding-bottom: 8px; max-width: none; }
+  .progress { flex: 1; order: 2; }
+  .buttons { order: 1; gap: 6px; }
+  .btn { height: 38px; padding: 0 14px; font-size: .85rem; }
+  .btn-icon { width: 38px; padding: 0; }
+  .btn span { display: none; }
+  .btn-main span { display: inline; }
+}
+
+/* شاشات عالية جداً (هاتف طويل): نمنح الزهرة مساحة أكبر */
+@media (max-width: 639px) and (min-height: 820px) {
+  .text-zone { padding-bottom: 18px; }
+}
